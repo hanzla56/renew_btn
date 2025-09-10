@@ -3,9 +3,15 @@ while True:
     from bs4 import BeautifulSoup
     from selenium import webdriver
     from selenium.webdriver.common.keys import Keys
+    
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.chrome.service import Service
+    from webdriver_manager.chrome import ChromeDriverManager
 
     print("Started")
-    driver = webdriver.Chrome('./chromedriver')
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
+
+    # driver = webdriver.Chrome('./chromedriver')
     driver.get("https://www.spareroom.co.uk/")
     sleep(5)
     try:
